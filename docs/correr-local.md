@@ -20,7 +20,7 @@ Un solo comando levanta todo: la base de datos PostgreSQL, el API (http://localh
 ## 2. Bajar el código
 
 ```bash
-git clone https://github.com/diegoaguayooo/celd.git
+git clone https://github.com/Static-V01D/celd.git
 cd celd
 ```
 

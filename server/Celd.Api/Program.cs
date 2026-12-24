@@ -197,13 +197,15 @@ app.MapControllers();
 
 // Salud y versión: públicas y sin datos sensibles. /api/version identifica el commit desplegado
 // (NFR-DEP-001, AC-15): el SHA llega como variable de entorno Release__Sha al construir la imagen.
+// En un despliegue desde Git, Vercel no pasa Release__Sha (queda el "dev" del Dockerfile) y el commit viene en VERCEL_GIT_COMMIT_SHA.
 app.MapHealthChecks("/api/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     ResponseWriter = (ctx, report) => ctx.Response.WriteAsJsonAsync(new { status = report.Status.ToString() }),
 }).AllowAnonymous();
 app.MapGet("/api/version", (IConfiguration config) => Results.Ok(new
 {
-    sha = config["Release:Sha"] ?? "dev",
+    sha = config["Release:Sha"] is { Length: > 0 } sha and not "dev" ? sha
+        : config["VERCEL_GIT_COMMIT_SHA"] is { Length: > 0 } gitSha ? gitSha : "dev",
     environment = app.Environment.EnvironmentName,
 })).AllowAnonymous();
 

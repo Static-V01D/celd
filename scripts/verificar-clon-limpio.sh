@@ -16,7 +16,7 @@ set -uo pipefail
 
 REF="${1:-main}"
 OUT="$(mkdir -p "${2:-./clon-limpio}" && cd "${2:-./clon-limpio}" && pwd)"
-REPO_URL="${CELD_REPO_URL:-https://github.com/diegoaguayooo/celd.git}"
+REPO_URL="${CELD_REPO_URL:-https://github.com/Static-V01D/celd.git}"
 WORK="$(mktemp -d)"
 REPORT="$OUT/registro-clon-limpio.md"
 LOGS="$OUT/logs"

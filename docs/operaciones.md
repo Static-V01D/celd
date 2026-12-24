@@ -10,7 +10,7 @@
 
 | Pieza | Qué es | De dónde sale |
 |---|---|---|
-| API | Imagen Docker `ghcr.io/diegoaguayooo/celd/celd-api:<sha>` (ASP.NET Core 8, usuario sin privilegios, puerto 8080) | Job `image` de CI, solo desde `main` después de que pasan todos los checks |
+| API | Imagen Docker `ghcr.io/static-v01d/celd/celd-api:<sha>` (ASP.NET Core 8, usuario sin privilegios, puerto 8080) | Job `image` de CI, solo desde `main` después de que pasan todos los checks |
 | SPA | Carpeta `client/dist` (`npm ci && npm run build`) | Build estático; cualquier hosting estático |
 | Base de datos | PostgreSQL 16 (Supabase según ADR-002), schema `celd` | Migraciones de EF Core al arrancar el API (ADR-003) |
 
@@ -98,7 +98,8 @@ gh secret set CELD_STAFF_PASSWORD
 |---|---|
 | Configuración del proyecto | `vercel.json` (services `frontend` y `backend`, rewrite `/api/*`) y `.vercelignore` (nada de `.local/` ni `.env*` se sube) |
 | Variables | `PORT=8080`, `Database__RuntimePort=6543`, `Seed__…` (producción), `ConnectionStrings__Celd` con `scripts/vercel-set-connection.sh` (pide la URI del *Session pooler* y la contraseña sin mostrarlas; solo producción) |
-| Desplegar un commit | `npx vercel deploy --prod --env Release__Sha=$(git rev-parse HEAD)` desde un árbol limpio en ese commit |
+| Despliegue desde Git | El proyecto está conectado a `Static-V01D/celd`: cada push a `main` despliega a producción y `/api/version` toma el SHA de `VERCEL_GIT_COMMIT_SHA`. **No espera al CI**: mergear solo con los checks en verde. No configurar a la vez `CELD_PROD_URL` (job `deploy`), o cada commit se desplegaría dos veces |
+| Desplegar un commit a mano | `npx vercel deploy --prod --env Release__Sha=$(git rev-parse HEAD)` desde un árbol limpio en ese commit |
 | Ver qué corre | `curl https://celd-grupo1.vercel.app/api/version` |
 | Logs | `npx vercel logs --environment production --since 15m` |
 | Rollback rápido | `npx vercel rollback` (vuelve al despliegue de producción anterior) o *Promote* de un despliegue anterior en el panel |
