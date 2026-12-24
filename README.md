@@ -10,11 +10,13 @@ El documento que manda es el SRS: [`docs/srs/CELD-SRS-v1.1.1.md`](docs/srs/CELD-
 | Fernando Colombo | Frontend + QA Lead |
 | Luis Cátala | Backend Lead |
 
+> **Sobre este repositorio:** copia con historial completo del [repo original del equipo](https://github.com/diegoaguayooo/celd), mantenida por Luis Cátala. Los PRs #1 a #27 y las corridas de CI citadas como evidencia viven en el original, por eso esos enlaces apuntan allá. El proyecto se desarrolló con asistencia de IA (Claude Code): ver [`docs/week7/02-registro-ia.md`](docs/week7/02-registro-ia.md).
+
 **Stack:** React 18 + TypeScript (Vite) · ASP.NET Core 8 Web API · EF Core 8 + PostgreSQL 16 · cookie auth + antiforgery (sin JWT) · GitHub Actions · Vercel + Supabase (ADR-002).
 
 **Aplicación desplegada:** https://celd-grupo1.vercel.app · commit en producción: [`/api/version`](https://celd-grupo1.vercel.app/api/version) · salud: [`/api/health`](https://celd-grupo1.vercel.app/api/health). Las cuentas demo (`student1`, `student2`, `staff1`) de producción tienen contraseñas propias (4 palabras + 2 dígitos, p. ej. `pino-cacao-faro-trigo-47`) que el equipo entrega por un canal privado; nunca están en el repo. Destino aprobado por el profesor (Q-01, ADR-002).
 
-**Presentación final (Day 7):** [docs/week7/CELD_Day7_Grupo1.pptx](https://github.com/diegoaguayooo/celd/blob/main/docs/week7/CELD_Day7_Grupo1.pptx) · Day 6: [docs/week6/CELD_Day6_Grupo1.pptx](https://github.com/diegoaguayooo/celd/blob/main/docs/week6/CELD_Day6_Grupo1.pptx)
+**Presentación final (Day 7):** [docs/week7/CELD_Day7_Grupo1.pptx](https://github.com/Static-V01D/celd/blob/main/docs/week7/CELD_Day7_Grupo1.pptx) · Day 6: [docs/week6/CELD_Day6_Grupo1.pptx](https://github.com/Static-V01D/celd/blob/main/docs/week6/CELD_Day6_Grupo1.pptx)
 
 **Release final y cambios por versión:** [`docs/release-notes.md`](docs/release-notes.md) · **Auditoría final de AC-01…AC-16:** [`docs/week7/00-auditoria-final.md`](docs/week7/00-auditoria-final.md)
 

@@ -25,7 +25,23 @@ public class OperationsTests(PostgresFixture fixture)
         Assert.Contains("Healthy", await health.Content.ReadAsStringAsync());
 
         var version = await client.Http.GetFromJsonAsync<Dictionary<string, string>>("/api/version");
-        Assert.Equal("dev", version!["sha"]);   // sin Release__Sha configurado
+        Assert.Equal("dev", version!["sha"]);   // sin Release__Sha ni VERCEL_GIT_COMMIT_SHA
+    }
+
+    [Theory(DisplayName = "IT-OPS-01b /api/version: manda Release__Sha y, en un despliegue desde Git, VERCEL_GIT_COMMIT_SHA (AC-15)")]
+    [InlineData("abc123", "def456", "abc123")]
+    [InlineData("dev", "def456", "def456")]
+    [InlineData("dev", "", "dev")]
+    public async Task Version_falls_back_to_the_git_commit(string releaseSha, string gitSha, string expected)
+    {
+        await using var app = await CeldApp.StartAsync(fixture, new Dictionary<string, string?>
+        {
+            ["Release:Sha"] = releaseSha,
+            ["VERCEL_GIT_COMMIT_SHA"] = gitSha,
+        });
+
+        var version = await app.NewClient().Http.GetFromJsonAsync<Dictionary<string, string>>("/api/version");
+        Assert.Equal(expected, version!["sha"]);
     }
 
     [Fact(DisplayName = "IT-SEC-02 cabeceras de seguridad y no-store en respuestas OK y de error")]
